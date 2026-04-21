@@ -1,0 +1,132 @@
+<html>
+<body style="
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#dfe9f3,#ffffff);
+color:#222;
+text-align:center;
+">
+
+<!-- ENTRY -->
+<div id="entry" style="margin-top:120px;">
+  <h1 style="font-size:42px;">(>_<) ONLY YOU CAN OPEN THIS</h1>
+
+  <p style="font-size:18px;">this is something personal...</p>
+
+  <p style="font-size:18px;">what does your favourite person call you?</p>
+
+  <input id="pass" style="padding:12px; font-size:16px; border-radius:10px; border:1px solid #aaa;">
+
+  <br><br>
+
+  <button onclick="check()" style="padding:10px 20px; border-radius:20px;">
+    enter
+  </button>
+
+  <p id="msg"></p>
+</div>
+
+<!-- MAIN -->
+<div id="main" style="display:none; margin-top:80px;">
+
+  <h1 style="font-size:40px;">(T_T) hey...</h1>
+
+  <p style="font-size:18px; width:70%; margin:auto;">
+    i know i messed up<br>
+    i didn’t mean to hurt you
+  </p>
+
+  <p style="font-size:18px;">can i try again?</p>
+
+  <button onclick="yes()" style="padding:10px 20px; border-radius:20px;">yes</button>
+  <button onclick="no()" style="padding:10px 20px; border-radius:20px;">no</button>
+
+  <p id="noMsg"></p>
+</div>
+
+<!-- LETTER -->
+<div id="letter" style="display:none; margin-top:80px;">
+
+  <div style="
+    width:60%;
+    margin:auto;
+    background:white;
+    border-radius:15px;
+    padding:30px;
+    border:1px solid #ccc;
+    box-shadow:0px 4px 15px rgba(0,0,0,0.1);
+    text-align:left;
+  ">
+
+    <h2 style="text-align:center;">A Small Letter For You</h2>
+
+    <p style="font-size:16px; line-height:1.6;">
+      (T_T)<br><br>
+
+      i really don’t know how to say this perfectly...<br><br>
+
+      but thank you for staying.<br>
+      thank you for not walking away.<br><br>
+
+      i promise i’ll be better.<br>
+      not just in words... but in actions.<br><br>
+
+      you matter to me more than you know.<br><br>
+
+      — me
+    </p>
+
+  </div>
+
+  <p id="confetti" style="margin-top:30px;"></p>
+
+</div>
+
+<script>
+
+function check() {
+  var v = document.getElementById("pass").value.toLowerCase().trim();
+
+  if (v === "jolokia") {
+    document.getElementById("entry").style.display = "none";
+    document.getElementById("main").style.display = "block";
+  } else {
+    document.getElementById("msg").innerHTML = "(>_<) try again";
+  }
+}
+
+var texts = ["please...", "don’t say no", "one more chance", "i’ll fix it"];
+var i = 0;
+
+function no() {
+  document.getElementById("noMsg").innerHTML = texts[i];
+  i = (i + 1) % texts.length;
+}
+
+function yes() {
+  document.getElementById("main").style.display = "none";
+  document.getElementById("letter").style.display = "block";
+
+  confettiText();
+}
+
+function confettiText() {
+  var box = document.getElementById("confetti");
+  var symbols = ["*", ".", "+", "~", "'"];
+  var i = 0;
+
+  var interval = setInterval(function () {
+    box.innerHTML += symbols[i % symbols.length] + " ";
+    i++;
+
+    if (i > 90) {
+      clearInterval(interval);
+      box.innerHTML = "<br>(T_T) thank you...";
+    }
+  }, 40);
+}
+
+</script>
+
+</body>
+</html>
